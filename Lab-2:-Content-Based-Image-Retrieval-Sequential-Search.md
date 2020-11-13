@@ -141,7 +141,7 @@ print(s)
 
 * Normalization and dot product again with another image
 
-![normalization](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/self-normalization.PNG)
+![normalization](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/normalization.PNG)
 
 ```py
 # Similarity
