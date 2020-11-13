@@ -171,7 +171,7 @@ with ix.searcher() as searcher:
 
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
 
-* Dummy exercise done: [Link](/Code/Dummy1.ipynb).
+* Dummy exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Dummy1.ipynb).
 
 * For start, download the data for this exercise, create the base folder **mircv2021** on the root of your drive.
 * Then, mount your drive in [Google Colab](https://colab.research.google.com/):
@@ -257,7 +257,7 @@ for hit in res:
 
 ## Exercise 1
 
-* Exercise done: [Link](/Code/Exercise1.ipynb).
+* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise1.ipynb).
 
 * Index a whole set of Images text metadata using Whoosh
 * Try to query
