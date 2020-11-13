@@ -14,7 +14,7 @@ For start, you can download the .ipynb file and import it on [Google Colaborator
 | [Transfer learning with tensorflow keras](https://github.com/MarshaGomez/collabCode/wiki/Lab-6:-Transfer-learning-with-tensorflow-keras) | Exercise6 |
 
 
-### University of Pisa Profesors
+### University of Pisa
 * [Claudio Gennaro](https://github.com/claudiogennaro)
 * [Paolo Bolettieri](https://github.com/paolobolettieri)
 * [Fabio Carrara](https://github.com/fabiocarrara)
