@@ -49,7 +49,38 @@ if not os.path.exists(PIVOTS_FILE):
   np.savetxt(PIVOTS_ID_FILE, pivot_ids)
 ```
 
+* Complete the function `feature_2_text` using the function search of the previous lab session
+
+```py
+#TODO: STEP 1
+
+pivots = np.loadtxt(PIVOTS_FILE)
+pivot_ids = np.loadtxt(PIVOTS_ID_FILE)
+
+
+def search(queryF, dataset, ids, k):
+    cos_similarities = np.dot(dataset, queryF)
+    result = zip(cos_similarities, ids)
+    res = sorted(result, reverse=True)[:k]
+    return res
+
+#use pivots to transform features to Surrogare Text Representation (STR)
+def features_2_text(img_f, top_k):
+  #generate and return the STR of the img_f feature.
+  #use the search function to retrieve the top_k nearest neighbor pivots
+```
+
 * Index (with whoosh) the whole dataset using permutation-based indexes and *kx-NN* on pivots, *KX=10*
+
+```py
+#TODO: STEP 2
+
+#Whoosh indexing
+#Initialize the Whoosh index (see Exercise1)
+#call features_2_text to transform the image features to STR
+#index the STR of all images into the Whoosh index
+```
+
 * Query whoosh index using permutation-based indexes for queries, kq= 10, visually compare result versus sequential scan. Try to increase kx and/or kq and visually compare results
 * We reuse the code of the previous Lab Session
 
