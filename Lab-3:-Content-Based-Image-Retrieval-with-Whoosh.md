@@ -29,6 +29,8 @@ The STR of an object is a space-separated concatenation of some alphanumeric cod
 
 ## Exercise 3
 
+* Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
+* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise3.ipynb)
 * Generate 100 *(NUM_PIVOTS)* random pivots from image features of the dataset. 
    * Create a list of random pivots descriptors (the `pivots` variable)
    * Use the `np.random.choice` function of the `numpy` library to generate a random sample of *NUM_PIVOTS* from the dataset
