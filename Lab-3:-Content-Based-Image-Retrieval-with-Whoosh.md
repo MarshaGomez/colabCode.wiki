@@ -50,6 +50,10 @@ if not os.path.exists(PIVOTS_FILE):
 ```
 
 * Complete the function `feature_2_text` using the function search of the previous lab session
+   * `def features_2_text(img_f, top_k)`
+   * It transforms (and returns) an image feature in STR form
+      * _img_f_: feature image to be transformed
+      * _top_k_: kx
 
 ```py
 #TODO: STEP 1
@@ -71,6 +75,9 @@ def features_2_text(img_f, top_k):
 ```
 
 * Index (with whoosh) the whole dataset using permutation-based indexes and *kx-NN* on pivots, *KX=10*
+   * Read the two numpy arrays _descriptors_ and _ids_, and
+      * Generate the corresponding STR (by means of `features_2_text`)
+      * Index them using a two-fielded whoosh schema with _TEXT_ `(analyzer=KeywordAnalyzer)` and _ID_
 
 ```py
 #TODO: STEP 2
@@ -82,6 +89,36 @@ def features_2_text(img_f, top_k):
 ```
 
 * Query whoosh index using permutation-based indexes for queries, kq= 10, visually compare result versus sequential scan. Try to increase kx and/or kq and visually compare results
-* We reuse the code of the previous Lab Session
+   * Basic (simple search SRT)
+      * Modify the search of Lab 1 to search Img using STR
+   * Advanced (reordering)
+      * Solution 1 + reorder the result set using the original features
+   * Expert (SRT + metadata and reordering)
+      * Solution 2 + merge in whoosh the image metadata
 
+```py
+#TODO: STEP 3
+
+#Whoosh searching
+img_query = IMG_FOLDER + "/000000321557.jpg"
+#Extract the feetures of img_query.
+#Transform the features to STR
+#Perform a Whoosh search and call display_results to show the search results
+```
+
+* We reuse the code of the previous Lab Session
+* Optional step: reorder results set
+   * Try to reorder the result set based on the “real” distances of the features with the query
+
+```py
+# Optional reordering task
+
+#get the IDs of images found by whoosh in hit
+#transforms IDs into index positions in the results_descriptors
+#to get the corresponding image features
+#reorder the features using the search and
+#show the result
+
+display_results(reordered)
+```
 
