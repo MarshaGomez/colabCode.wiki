@@ -86,4 +86,33 @@ GREEN = (0, 255, 0)
 RED = (0, 0, 255)
 ```
 
+* Face detection. DNNExtractor: face detection + feature extraction
+
+```py
+class DNNExtractor:    
+    
+    def __init__(self, net_proto_path, trained_model_path, size, mean_values=None):
+        self.size = size
+        self.mean_values = mean_values
+
+        self.net = cv2.dnn.readNetFromCaffe(net_proto_path, trained_model_path)
+        # to enable GPU (this won't work on Colab without recompiling opencv)
+        self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_CUDA)
+        self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CUDA)
+        
+    
+    def extract(self, img, layer, normalize=False):
+        blob = cv2.dnn.blobFromImage(img, 1.0, self.size, self.mean_values, swapRB=False, crop=False)
+        self.net.setInput(blob)
+        prob = self.net.forward(layer).flatten()
+
+        if normalize:
+            prob /= np.linalg.norm(prob)
+
+        return prob
+    
+# it creates an instance of the class DNNExtractor
+det = DNNExtractor(DET_PROTO, DET_MODEL, DET_SIZE, DET_MEAN)
+fe = DNNExtractor(FEAT_PROTO, FEAT_MODEL, FEAT_SIZE, FEAT_MEAN)
+```
 
