@@ -159,6 +159,6 @@ play_video(VIDEO_PATH, nearest_centroid_classifier)
 ```
 
 * Extra activity: Print the confidence of recognition as simply the feature
-similarity with the query, if we are below a certain threshold put the label «UNKNOWN» and draw the bounding box in red.
+similarity with the query, if we are below a certain threshold put the label `«UNKNOWN»` and draw the bounding box in red.
 
 
