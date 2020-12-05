@@ -164,7 +164,98 @@ M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 1.0)
 
 ![Good_Kp](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/good_kp.PNG)
 
+```py
+#TODO
+#Select the points of the best matches
+if len(good) > MIN_GOOD_MATCHES:
+    src_pts = np.float32([kp1[m.queryIdx].pt for m in good])
+    dst_pts = np.float32([kp2[m.trainIdx].pt for m in good])
+
+#find homography
+    M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 1.0)
+    ransac_img = add_bounding_box(img1, kp1, img2, kp2, good, M, mask, True)
+    print('Ransac')
+    display_img(ransac_img)
+else:
+    print ("Not enough matches are found - %d/%d" % (len(good), MIN_GOOD_MATCHES))
+```
+
+## Exercise 4
+
+* Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
+* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise4.ipynb)
+* Complete the code to perform the homography in a video stream
+
+```py
+#TODO
+
+VIDEO_SRC = IMG_DIR + '/australia.mp4'
+CAMERA_SRC = 0
+FRAMES_TO_SKIP = 5
+OBJECT_IMG = IMG_DIR + '/australia.jpg'
+MIN_RANSAC_INLIERS = 12
+
+# TODO 
+# read the query image OBJECT_IMG
+img_q = cv2.imread(OBJECT_IMG)
+
+# detect keypoints and extract features from query image
+kp_q, des_q = orb.detectAndCompute(img_q, None)
 
 
+frame_count = 0
 
+#vs = VideoStream(src=0).start() #webcam
+vs = FileVideoStream(VIDEO_SRC).start()
+
+# loop over frames from the video file stream
+while vs.more():
+  # grab the frame from the threaded video stream
+  frame = vs.read()
+
+  if frame_count % FRAMES_TO_SKIP == 0:
+    frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+
+    # TODO
+    # detect keypoints and extract features from frame
+    kp_f, des_f = orb.detectAndCompute(frame, None)
+
+    # match feautures with query
+    matches_video = bf.match(des_q, des_f)
+
+    # select the good matches
+    good_video = [m for m in matches_video if m.distance<=THRESHOLD]
+
+    # ransac & findHomography
+    if len(good_video) > MIN_GOOD_MATCHES:
+      src_video = np.float32([kp_q[m.queryIdx].pt for m in good_video])
+      dst_video = np.float32([kp_f[m.trainIdx].pt for m in good_video])
+
+      #find homography
+      M_video, mask_video = cv2.findHomography(src_video, dst_video, cv2.RANSAC, 1.0)
+      ransac_img_video = add_bounding_box(img_q, kp_q, frame, kp_f, good_video, M_video, mask_video, False)
+      print('Ransac')
+      display_img(ransac_img_video)
+    else:
+      print ("Not enough matches are found - %d/%d" % (len(goodF), MIN_GOOD_MATCHES))
+
+    # show image with Homography and bounding box
+  frame_count += 1
+```
+* Extra activity: Try to implement a simple augmented reality application
+* Adding before the loop:
+
+```py
+# Augmented Reality
+camera_parameters = np.array([[800, 0, 320], [0, 800, 240], [0, 0, 1]])
+obj = OBJ(BASE_DIR + '/data/models/fox.obj', swapyz=True)
+```
+
+* After the RANSAC:
+
+```py
+# Rendering Frame
+projection = projection_matrix(camera_parameters, M)
+frame = render(ransac_img, obj, projection, img_q, False)
+```
 
