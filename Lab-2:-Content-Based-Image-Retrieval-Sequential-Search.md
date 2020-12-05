@@ -165,6 +165,7 @@ print(s)
 
 ## Exercise 2
 
+* Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
 * Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise2.ipynb)
 * Extract the features of all images in folder *SRC_FOLDER* and for a given image query return the ranked list of the top-k similar images.
   * Complete the class *DNNExtractor*
