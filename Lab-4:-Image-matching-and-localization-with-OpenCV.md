@@ -77,3 +77,94 @@ display_img(out2)
 bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck = True)
 ```
 
+* The Brute-Force matcher method match finds the best matches for each descriptor from two set of descriptors.
+
+```py
+# List of match descriptions that contains the match values between two images
+matches = bf.match(des1, des2)
+```
+
+* The example code applying the features matching:
+
+```py
+#TODO
+img1 = cv2.imread(IMG_DIR + '/2014-05-14 14.52.14.jpg')
+img2 = cv2.imread(IMG_DIR + '/20140512_105751.jpg')
+
+#Extract ORB keypoints and features from img1 and img2
+kp1, des1 = orb.detectAndCompute(img1, None)
+kp2, des2 = orb.detectAndCompute(img2, None)
+
+#Initialize matcher
+bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck= True)
+
+#match features
+matches = bf.match(des1,des2)
+
+#Draw matches
+img_matches = cv2.drawMatches(img1, kp1, img2, kp2, matches, None)
+print('Features Matching')
+display_img(img_matches)
+```
+
+![Features_Matching](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/features_matching.PNG)
+
+
+### Features Matching - Filtering
+
+* Matching without any filter is practically useless
+* We are looking for good matches
+* We have a *good* match if distance is <= threshold (hamming distance in case of ORB)
+* A heuristic choice of threshold is between 25 and 50, find out the optimal value!
+
+```py
+# Returns the number of matches
+len(matches)
+
+# Take the distance between two matches
+matches[i].distance
+
+# Filter the ones that have distance <=THRESHOLD
+good = [m for m in matches if m.distance <= THRESHOLD]
+```
+
+![Filtering_Matching](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/filtering_matches.PNG)
+
+
+### Image Localization 2D tranformation models
+
+![2D](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/2D.PNG)
+
+* Maps one plane to another
+
+![Maps](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/Maps.PNG)
+
+#### Ransac (RANdom SAmple Consensus)
+
+* How find the correct transformation between two sets of keypoints?
+* It is a non-deterministic algorithm to estimate parameters of a mathematical model from a set of observed data which contains outliers (noise).
+* A simple example is fitting of a line in two dimensions to a set of observations.
+* A data set with many outliers for which a line has to be fitted.
+* Fitted line with *RANSAC*; outliers have no influence on the result.
+
+![outliers](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/outliers.PNG)
+
+```py
+# cv2.findHomography function 
+# src_pts (Coordinates of the points in the original plane)
+# dst_pts (Coordinates of the points in the target plane)
+# cv2.RANSAC (Method (RANSAC))
+# 1.0 (ransacReprojThreshold. It represents the threshold in pixel of the 
+# distance between a points and its projection to be considered is inlier or not
+
+M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 1.0)
+```
+
+* For Ransac to work properly, we need to pass only the good matches between keypoints
+
+![Good_Kp](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/good_kp.PNG)
+
+
+
+
+
