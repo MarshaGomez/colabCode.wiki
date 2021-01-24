@@ -35,5 +35,19 @@ It is included in TensorFlow 2 is a complete ecosystem comprised of TensorFlow L
 * This is an optional last step that can potentially give you incremental improvements.
 * It could also potentially lead to quick overfitting -- keep that in mind.
 
+## Exercise 6
+* Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
+* Exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Exercise6.ipynb)
+* Complete the parking occupancy detenction CNN
+
+* Objective: Vacant or Occupied?
+
+
+
+*
+*
+*
+*
+*
 
 
