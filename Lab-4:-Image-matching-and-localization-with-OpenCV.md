@@ -6,7 +6,7 @@
 
 Local feature are mathematical representations of visual appearance of specific areas, point of interests (POIs) of images.
 
-![Features](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/features.PNG)
+![Features](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/features.PNG)
 
 ### Keypoints Detection
 * OpenCV provides a lot of *keypoints* detectors: `FAST, SIFT, SURF, ORB, BRISK, KAZE, AKAZE`
@@ -67,7 +67,7 @@ print('Image Rich Keypoints')
 display_img(out2)
 ```
 
-![Extract_Features](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/extract_features.PNG)
+![Extract_Features](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/extract_features.PNG)
 
 ### Features Matching
 
@@ -107,7 +107,7 @@ print('Features Matching')
 display_img(img_matches)
 ```
 
-![Features_Matching](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/features_matching.PNG)
+![Features_Matching](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/features_matching.PNG)
 
 
 ### Features Matching - Filtering
@@ -128,16 +128,16 @@ matches[i].distance
 good = [m for m in matches if m.distance <= THRESHOLD]
 ```
 
-![Filtering_Matching](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/filtering_matches.PNG)
+![Filtering_Matching](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/filtering_matches.PNG)
 
 
 ### Image Localization 2D tranformation models
 
-![2D](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/2D.PNG)
+![2D](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/2D.PNG)
 
 * Maps one plane to another
 
-![Maps](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/Maps.PNG)
+![Maps](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/Maps.PNG)
 
 #### Ransac (RANdom SAmple Consensus)
 
@@ -147,7 +147,7 @@ good = [m for m in matches if m.distance <= THRESHOLD]
 * A data set with many outliers for which a line has to be fitted.
 * Fitted line with *RANSAC*; outliers have no influence on the result.
 
-![outliers](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/outliers.PNG)
+![outliers](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/outliers.PNG)
 
 ```py
 # cv2.findHomography function 
@@ -162,7 +162,7 @@ M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 1.0)
 
 * For Ransac to work properly, we need to pass only the good matches between keypoints
 
-![Good_Kp](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/good_kp.PNG)
+![Good_Kp](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/good_kp.PNG)
 
 ```py
 #TODO
@@ -183,7 +183,7 @@ else:
 ## Exercise 4
 
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
-* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise4.ipynb)
+* Exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Exercise4.ipynb)
 * Complete the code to perform the homography in a video stream
 
 ```py
