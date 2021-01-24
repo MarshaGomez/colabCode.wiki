@@ -21,11 +21,11 @@
 * It is based on Resnet-50 network
 * It recognizes a set of predefined faces, but we will use the features extracted from the `pool5/7x7_s1` layer, compare them with the Euclidean distance, and exploit an external classifier.
 
-![EuclideanDistance](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/EuclideanDistance.PNG)
+![EuclideanDistance](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/EuclideanDistance.PNG)
 
 ## Exercise 5
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
-* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise5.ipynb)
+* Exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Exercise5.ipynb)
 * Complete the face detection code
 * Complete the video stream grabber to implement the face detection
 * Implement the face recognition using the 1NN classifier
@@ -85,7 +85,7 @@ descs, ids = extract_features(SRC_FOLDER)
 * We use a simple *1NN classifier* based on *CNN* features:
   * As prediction, it takes the face nearest to the query
 
-![Clustering](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/Clustering.PNG)
+![Clustering](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/Clustering.PNG)
 
 * Face Detection and Recognition in video. The video grabber with face detection
 
