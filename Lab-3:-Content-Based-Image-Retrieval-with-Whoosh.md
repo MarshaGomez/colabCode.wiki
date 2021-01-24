@@ -14,15 +14,15 @@ The STR of an object is a space-separated concatenation of some alphanumeric cod
 
 * Randomly select from a feature dataset a subset of reference objects and assign them a sequential id.
 
-![str](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/str.PNG)
+![str](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/str.PNG)
 
 * For each image feature _O_ to index use the sequential scan to find the kx Nearest Neighbor pivots. The codewords in the codebook in this example are just numbers. However, any unique alphanumeric string is fine.
 
-![KNN_pivots](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/KNN_pivots.PNG)
+![KNN_pivots](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/KNN_pivots.PNG)
 
 * Create a text document by repeating pivot codewords according to their ranking.
 
-![text_document](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/text_document.PNG)
+![text_document](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/text_document.PNG)
 
 * Index images using their Surrogate Text Representation with the *KeywordAnalyzer* analyzer.
 * For querying you must exploit the same procedure of STR generation using *kq* Nearest Neighbor pivots.
@@ -30,7 +30,7 @@ The STR of an object is a space-separated concatenation of some alphanumeric cod
 ## Exercise 3
 
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
-* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise3.ipynb)
+* Exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Exercise3.ipynb)
 * Generate 100 *(NUM_PIVOTS)* random pivots from image features of the dataset. 
    * Create a list of random pivots descriptors (the `pivots` variable)
    * Use the `np.random.choice` function of the `numpy` library to generate a random sample of *NUM_PIVOTS* from the dataset
