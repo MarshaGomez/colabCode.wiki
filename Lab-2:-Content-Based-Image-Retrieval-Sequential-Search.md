@@ -21,13 +21,13 @@ When data items are stored in a collection such as a list, we say that they have
   * If two similar images are given in input to the AlexNet, the states of internal layers of the net are similar as well.
  * Usually, the floating point vector must be normalized to unit length and then are compared using the L2 distance
 
-![DCNN](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/DCNN.PNG)
+![DCNN](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/DCNN.PNG)
 
 ### AlexNet
 
 * Using the rectified linear units (ReLUs) activation functions 75% of the component of these vectors are 0.0
 
-![alexnet](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/alexnet.PNG)
+![alexnet](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/alexnet.PNG)
 
 
 *Credit: Zhu, Haigang, et al. "Orientation robust object detection in aerial images using deep convolutional neural network." Image Processing (ICIP), 2015 IEEE International Conference on. IEEE, 2015.*
@@ -35,7 +35,7 @@ When data items are stored in a collection such as a list, we say that they have
 ## Dummy example step by step
 
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
-* Dummy exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Dummy2.ipynb)
+* Dummy exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Dummy2.ipynb)
 * For start, download the data for this exercise, create the base folder mircv2021 on the root of your drive.
 * Then, mount your drive in [Google Colab](https://colab.research.google.com/)
 
@@ -118,7 +118,7 @@ print(prob1.shape)
 
 * Normalization and dot product
 
-![normalization](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/normalization.PNG)
+![normalization](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/normalization.PNG)
 
 
 ```py
@@ -130,7 +130,7 @@ print(prob1)
 
 * Self-similarity
 
-![self-similarity](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/self-similarity.PNG)
+![self-similarity](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/self-similarity.PNG)
 
 ```py
 # Self-similarity
@@ -141,7 +141,7 @@ print(s)
 
 * Normalization and dot product again with another image
 
-![normalization](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/normalization.PNG)
+![normalization](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/normalization.PNG)
 
 ```py
 # Similarity
@@ -166,7 +166,7 @@ print(s)
 ## Exercise 2
 
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
-* Exercise done: [Link](https://github.com/MarshaGomez/collabCode/blob/main/Code/Exercise2.ipynb)
+* Exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Exercise2.ipynb)
 * Extract the features of all images in folder *SRC_FOLDER* and for a given image query return the ranked list of the top-k similar images.
   * Complete the class *DNNExtractor*
     * It is a class for extracting features from an image via GPU
@@ -251,13 +251,13 @@ display_results(res)
 * Try to *binarize* the deep features and use the hamming distance to compare them (instead of the dot product)
   * Let *v = (v1, ... ,vn)* be the deep feature vector, the binary vector *b = (b1, ... ,bn)* is created using the following naive approach
 
-![binarize](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/binarize.PNG)
+![binarize](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/binarize.PNG)
 
   * The hamming distance between a and b is given by:
   * Where ⨂ is the binary XOR operator
 
 
-![hamming_distance](https://github.com/MarshaGomez/collabCode/blob/main/Material/img/hamming_distance.PNG)
+![hamming_distance](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/hamming_distance.PNG)
 
 * Extra activity (optional)
 
