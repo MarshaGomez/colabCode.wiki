@@ -54,7 +54,7 @@ Everything you need to know to use Keras to build real-world machine learning so
 ![transfer data](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/Transfer-data.png)
 
 
-* For start, 
+* For start, mount your drive to colab environment 
 
 ```py
 #MIRCV 2021
@@ -121,7 +121,7 @@ print(model.output.shape)
 input_size = model.input.shape[1:3]
 ```
 
-The pretrained MobileNetV2 accepts 224x224 float32 images with pixel values in the range \[-1, 1\]. Once we loaded the image into a uint8 numpy array, the line
+The pretrained MobileNetV2 accepts `224 x 224` `float32` images with pixel values in the range `[-1, 1]`. Once we loaded the image into a uint8 numpy array, the line
 
 ```py
 from tensorflow.keras.applications import mobilenet_v2
@@ -135,7 +135,6 @@ x = mobilenet_v2.preprocess_input(x)
 x = (x / 127.5) - 1
 ```
 
-
 * Load the image with Pillow package and classify it
 
 ```py
@@ -148,3 +147,22 @@ x = np.expand_dims(x, axis=0)  # add batch dimension
 x.shape
 ```
 
+* Training an image classifier with Tensorflow
+
+```py
+# classification with Tensorflow
+predictions = model.predict(x)[0]  # there is only 1 image in the batch
+
+# print the top 5 predictions
+top5 = np.argsort(predictions)[::-1][:5]
+top5_probabilities = predictions[top5]
+for index, probability in zip(top5, top5_probabilities):
+  print('{:.2f} {} (#{})'.format(probability, CLASS_NAMES[index], index))
+```
+
+* Dataset preparation:
+* Load the images along with labels (subdirectory names) Train Test
+* Split the Train dataset in train (80%) and validation (20%)
+* Model A -- Fixed layers of pretrained MobileNetV2 + new fully-connected classifier on top
+* Model B -- SVM on extracted features from pretrained MobileNetV2
+* Model C – Fine-tune all layers of the pretrained MobileNetV2 network
