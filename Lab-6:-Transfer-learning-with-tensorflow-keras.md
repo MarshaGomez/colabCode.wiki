@@ -22,6 +22,8 @@
 ### Keras
 It is included in TensorFlow 2 is a complete ecosystem comprised of TensorFlow Lite and TensorFlow Extended for development production machine learning pipelines.
 
+Everything you need to know to use Keras to build real-world machine learning solutions on this [link](https://keras.io/getting_started/intro_to_keras_for_engineers/)
+
 #### The typical transfer-learning workflow
 
 * Instantiate a base model and load pre-trained weights into it.
@@ -35,19 +37,114 @@ It is included in TensorFlow 2 is a complete ecosystem comprised of TensorFlow L
 * This is an optional last step that can potentially give you incremental improvements.
 * It could also potentially lead to quick overfitting -- keep that in mind.
 
+
+
 ## Exercise 6
 * Data for the Lab exercises: [Link](https://drive.google.com/u/0/uc?id=1p1KT-zvt6GjbmfP4biJFltIHv0SbGOJO&export=download)
 * Exercise done: [Link](https://github.com/MarshaGomez/colabCode/blob/main/Code/Exercise6.ipynb)
 * Complete the parking occupancy detenction CNN
 
-* Objective: Vacant or Occupied?
+* The main idea is to recognize if the parking car is with a vacant and where are occupied
+
+![Free Bussy](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/free-bussy.png)
+
+* Train a CNN (binary classifier) that decides for each image extracted from each parking stall whether it is free or occupied
+* Use transfer learning
+
+![transfer data](https://github.com/MarshaGomez/colabCode/blob/main/Material/img/Transfer-data.png)
 
 
+* For start, 
 
-*
-*
-*
-*
-*
+```py
+#MIRCV 2021
+from google.colab import drive
+drive.mount('/content/gdrive')
+```
 
+
+* The main idea is to transform the class "Free" and "Bussy" in numeric 0, 1, etc
+
+```py
+import glob
+import os
+import numpy as np
+import PIL
+
+import tensorflow as tf
+from tensorflow.keras import layers as L
+from tensorflow.keras.models import Model, Sequential
+from tensorflow.keras.preprocessing.image import load_img
+
+from IPython.display import display
+from tqdm.notebook import tqdm
+
+import sklearn
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.svm import SVC, LinearSVC
+
+np.random.seed(42)
+tf.random.set_seed(42)
+
+BASE_DIR = '/content/gdrive/My Drive/mircv2021/data/learning'
+TRAIN_DATA_DIR = os.path.join(BASE_DIR, 'CNRPark')
+TEST_DATA_DIR = os.path.join(BASE_DIR, 'CNRParkTest')
+
+with open(os.path.join(BASE_DIR, "imagenet-classes.txt")) as f:
+  CLASS_NAMES = f.read().splitlines()
+
+TEST_IMAGE = os.path.join(BASE_DIR, 'cat.jpg')
+
+BATCH_SIZE = 32
+```
+
+## Classification using the pretrained MobileNetV2 model
+
+* In this exercise we will use the pretrained MobileNetV2 on the ImageNet dataset (a compact network pretrained on ImageNet (ILSVRC-2012) -- to classify an image.)
+
+```py
+model = tf.keras.applications.MobileNetV2(
+    input_shape=(224,224,3),
+    include_top=True
+)
+
+model.summary()
+```
+
+* Printing input and output shapes
+
+```py
+print(model.input.shape)
+print(model.output.shape)
+
+input_size = model.input.shape[1:3]
+```
+
+The pretrained MobileNetV2 accepts 224x224 float32 images with pixel values in the range \[-1, 1\]. Once we loaded the image into a uint8 numpy array, the line
+
+```py
+from tensorflow.keras.applications import mobilenet_v2
+
+x = mobilenet_v2.preprocess_input(x)
+```
+
+* Converts it in `float32` in the pixel range `[-1, 1]`, that is equivalent to:
+
+```py
+x = (x / 127.5) - 1
+```
+
+
+* Load the image with Pillow package and classify it
+
+```py
+pil_image = load_img(TEST_IMAGE, target_size=input_size)
+display(pil_image)
+
+np_image = np.array(pil_image)  # uint8, [0, 255]
+x = tf.keras.applications.mobilenet_v2.preprocess_input(np_image)  # float32, [-1, 1]
+x = np.expand_dims(x, axis=0)  # add batch dimension
+x.shape
+```
 
